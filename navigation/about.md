@@ -13,7 +13,7 @@ gallery_images:
 Here is where I live.
 
 <comment>
-Flags are made using Wikipedia images  xxxx
+Flags are made using Wikipedia images.
 </comment>
 
 <!-- The OCS grid grammar styles the container; JavaScript uses its id to add locations. -->
