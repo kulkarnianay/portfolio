@@ -4,19 +4,7 @@ title: About
 permalink: /about/
 comments: true
 gallery_images:
-  - missionary.jpg
-  - john_tamara.jpg
-  - tamara_fam.jpg
-  - surf.jpg
-  - john_lora.jpg
-  - lora_fam.jpg
-  - lora_fam2.jpg
-  - pj_party.jpg
-  - trent_family.png
-  - claire.jpg
-  - grandkids.jpg
-  - farm.jpg
----
+
 
 <!-- markdownlint-disable MD033 -->
 
@@ -43,35 +31,7 @@ Flags are made using Wikipedia images  xxxx
         {"flag": "0/01/Flag_of_California.svg", "greeting": "Love the rain", "description": "San Diego - my whole life"},
     ];
 
-    // 3a. The OCS card grid adjusts its columns to the available space.
 
-    // 3b. Build grid items inside of our container for each row of data
-    for (const location of living_in_the_world) {
-        // Create a grid cell for each location
-        var gridItem = document.createElement("div");
-        gridItem.className = "ocs__grid-cell";
-        // Add "img" HTML tag for the flag
-        var img = document.createElement("img");
-        img.className = "ocs__image-frame ocs__image-frame--thumbnail";
-        img.src = http_source + location.flag; // concatenate the source and flag
-        img.alt = location.flag + " Flag"; // add alt text for accessibility
-
-        // Add "p" HTML tag for the description
-        var description = document.createElement("p");
-        description.textContent = location.description; // extract the description
-
-        // Add "p" HTML tag for the greeting
-        var greeting = document.createElement("p");
-        greeting.textContent = location.greeting;  // extract the greeting
-
-        // Append img and p HTML tags to the grid item DIV
-        gridItem.appendChild(img);
-        gridItem.appendChild(description);
-        gridItem.appendChild(greeting);
-
-        // Append the grid item DIV to the container DIV
-        container.appendChild(gridItem);
-    }
 </script>
 
 ### Journey through Life
@@ -85,27 +45,9 @@ Here is what I did at those places
 
 ### Culture, Family, and Fun
 
-Everything for me, as for many others, revolves around family and faith.
+Games that I want to make.
 
-- My mother told me that I was Danish, English. and Irish, here is my researched [family tree]({{site.baseurl}}/images/about/familytree.png)
-- My family is pretty big as I have been married twice, my 1st wife passed away.  We have had 5 kids, 4 adopted by me, 1 biological.  Plus, there are three grandkids.  My name to my grandkids is Abuilito.
-- The gallery of pics has some of my family, fun, culture and faith memories.
+- A clicker game would be really fun, and then I could make the player sufefr by clicking an absurd amount of cookies.
+- A racing game would also be fun because then I could make the controls really sensitive and yet again, make them suffer.
 
-<comment>
-Gallery of Pics
-</comment>
-{% comment %}
-Assign the one-per-line front matter list for the gallery iteration.
-{% endcomment %}
-{% assign gallery_images = page.gallery_images %}
-<div class="ocs__grid ocs__grid--gallery">
-  {% comment %}
-  Render one OCS thumbnail for each filename in the list.{% endcomment %}
-  {% for image in gallery_images %}
-  <div class="ocs__grid-cell">
-    <div class="ocs__image-frame ocs__image-frame--cover ocs__image-frame--thumbnail">
-      <img src="{{site.baseurl}}/images/about/{{image}}" alt="Image {{forloop.index}}">
-    </div>
-  </div>
-  {% endfor %}
-</div>
+
