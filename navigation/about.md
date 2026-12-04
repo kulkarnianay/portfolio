@@ -74,9 +74,15 @@ Flags are made using Wikipedia images
     }
 </script>
 
-### Journey through Life
+### My Life
+-I was born in August of 2012 as a first born
+-In 2018, I got my baby brother who is now 8
+-Around some time this year, I started to do competitive swimming
+-I also took up an intrest in Arduino
 
-Here is what I did in California
+### School
+
+Here is what happened
 
 - 🏫 I moved around a lot when I was a kid, so I had to move around elementary schools too.
 - 🏫 Eventually, I landed in Dingeman Elementary for K - 4th, and Del Sur for 5th grade.
@@ -92,7 +98,7 @@ Here are some fun facts about me.
 
 -Gaming 🎮: For me, gaming is all about total immersion, great storytelling, and active problem-solving. Whether I am navigating a massive open world or testing my reflexes in a fast-paced match, it is the best way to unwind, get completely lost in a virtual universe, and challenge myself at the same time.
 
--Reading Manga 📖: I love the unique artistic style, incredible pacing, and deep visual storytelling of manga. Because you read them from right to left, it instantly keeps you on your toes mentally, and the combination of striking art and emotional narratives just hits differently than reading traditional books. My favorite mangaka is Hirohiko Araki and the series Jojo's Bizzare Adventure.
+-Reading Manga 📖: I love the unique artistic style, incredible pacing, and deep visual storytelling of manga. Because you read them from right to left, it instantly keeps you on your toes mentally, and the combination of striking art and emotional narratives just hits differently than reading traditional books. My favorite mangaka is Hirohiko Araki and my favorite series is Jojo's Bizzare Adventure.
 
 
 ### My intentions in this class
