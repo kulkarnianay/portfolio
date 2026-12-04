@@ -76,8 +76,11 @@ Flags are made using Wikipedia images
 
 ### My Life
 -I was born in August of 2012 as a first born
+
 -In 2018, I got my baby brother who is now 8
+
 -Around some time this year, I started to do competitive swimming
+
 -I also took up an intrest in Arduino
 
 ### School
