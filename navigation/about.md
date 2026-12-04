@@ -1,21 +1,26 @@
-gallery_images:
-  - missionary.jpg
-  - john_tamara.jpg
-  - tamara_fam.jpg
-  - surf.jpg
-  - john_lora.jpg
-  - lora_fam.jpg
-  - lora_fam2.jpg
-  - pj_party.jpg
-  - trent_family.png
-  - claire.jpg
-  - grandkids.jpg
-  - farm.jpg
+---
+layout: post
+title: About
+permalink: /about/
+comments: true
+#gallery_images:
+#  - missionary.jpg
+#  - john_tamara.jpg
+#  - tamara_fam.jpg
+#  - surf.jpg
+#  - john_lora.jpg
+#  - lora_fam.jpg
+#  - lora_fam2.jpg
+#  - pj_party.jpg
+#  - trent_family.png
+#  - claire.jpg
+#  - grandkids.jpg
+#  - farm.jpg
 ---
 
 <!-- markdownlint-disable MD033 -->
 
-## As a conversation Starter
+## As a conversation Starter 
 
 Here are some places I have lived.
 
@@ -35,7 +40,7 @@ Flags are made using Wikipedia images
     // 2. Define a JavaScript object for our http source and our data rows for the Living in the World grid
     var http_source = "https://upload.wikimedia.org/wikipedia/commons/";
     var living_in_the_world = [
-        {"flag": "0/01/Flag_of_California.svg", "greeting": "Hey", "description": "California - forever"},
+        {"flag": "0/01/Flag_of_California.svg", "greeting": "Hey", "description": "California - My home"},
     ];
 
     // 3a. The OCS card grid adjusts its columns to the available space.
@@ -71,41 +76,25 @@ Flags are made using Wikipedia images
 
 ### Journey through Life
 
-Here is what I did at those places
+Here is what I did in California
 
-- 🏫 Lots of Elementary Schools in Tucson, LA, Honolulu, and Glendale (CA)
-- 🏫 Middle and High School in Glendale (CA), Hoover High graduated '77
-- 🎓 Glendale CA Community College, UCLA Extension, LA Wilshire Computer Tech School '77 to '79
-- ⛪ England, London Missionary for Church of Jesus Christ of Latter-day Saints '79 to '81
-- 💼 Culver City, Glendale CA founder at Ashton-Tate, original PC's dBase 2 and 3 '82 to '87
-- 🎓 Eugene Oregon Undergraduate CompSci Degree at University of Oregon (Go Ducks!) '89 to '91
-- 💼 Eugene Oregon, founder and owner @ Microniche `88, Point Control CAD CAM developer '91 to '96
-- 🏢 San Diego CA Qualcomm, Satellite Comm and 1st Mobile OS (BREW) '96 to '19
-- 👨‍🏫 San Diego CA Teacher of Computer Science @ Del Norte High School San Diego '19 to present
+- 🏫 I moved around a lot when I was a kid, so I had to move around elementary schools too.
+- 🏫 Eventually, I landed in Dingeman Elementary for K - 4th, and Del Sur for 5th grade.
+- 🎒 I stayed at Oak Valley Middle School for all 3 years
+- 📚 Now, I'm here at Del Norte as a part of the class of 2030!
 
-### Culture, Family, and Fun
 
-Everything for me, as for many others, revolves around family and faith.
+### Me
 
-- My mother told me that I was Danish, English. and Irish, here is my researched [family tree]({{site.baseurl}}/images/about/familytree.png)
-- My family is pretty big as I have been married twice, my 1st wife passed away.  We have had 5 kids, 4 adopted by me, 1 biological.  Plus, there are three grandkids.  My name to my grandkids is Abuilito.
-- The gallery of pics has some of my family, fun, culture and faith memories.
+Here are some fun facts about me.
 
-<comment>
-Gallery of Pics
-</comment>
-{% comment %}
-Assign the one-per-line front matter list for the gallery iteration.
-{% endcomment %}
-{% assign gallery_images = page.gallery_images %}
-<div class="ocs__grid ocs__grid--gallery">
-  {% comment %}
-  Render one OCS thumbnail for each filename in the list.{% endcomment %}
-  {% for image in gallery_images %}
-  <div class="ocs__grid-cell">
-    <div class="ocs__image-frame ocs__image-frame--cover ocs__image-frame--thumbnail">
-      <img src="{{site.baseurl}}/images/about/{{image}}" alt="Image {{forloop.index}}">
-    </div>
-  </div>
-  {% endfor %}
-</div>
+-Swimming 🏊‍♂️: Swimming is my ultimate reset button. Whenever I need to clear my head, floating or pushing through the water gives me an instant full-body workout that feels completely different from anything on land. There is something about being entirely submerged that tunes out the rest of the world and helps me completely decompress.
+
+-Gaming 🎮: For me, gaming is all about total immersion, great storytelling, and active problem-solving. Whether I am navigating a massive open world or testing my reflexes in a fast-paced match, it is the best way to unwind, get completely lost in a virtual universe, and challenge myself at the same time.
+
+-Reading Manga 📖: I love the unique artistic style, incredible pacing, and deep visual storytelling of manga. Because you read them from right to left, it instantly keeps you on your toes mentally, and the combination of striking art and emotional narratives just hits differently than reading traditional books. My favorite mangaka is Hirohiko Araki and the series Jojo's Bizzare Adventure.
+
+
+### My intentions in this class
+
+-💻 To be completley honest, I want to do this class because I like computers, and I want to learn how I can use them even better in this class. I also find that the skills we, as a group had been learning, have proven to be really useful, with a lot of things. In terms of this class, I want to learn how to make games such as a clicker game, a racing game, and a game with semi-decent physics.
