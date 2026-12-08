@@ -5,14 +5,14 @@ hide: true
 show_reading_time: false
 ---
 
-Hi! My name is [Your Full Name]
+Hi! My name is Anay Kulkarni
 
 ### Development Environment
 
 
 <!-- markdownlint-disable MD033 MD046 -->
 
-Hi! My name is [Your Full Name]
+Hi! My name is Anay Kulkarni
 
 ## Learning Buttons
 
@@ -98,6 +98,9 @@ Hi! My name is [Your Full Name]
     </a>
     <a href="{{site.baseurl}}/gamify" class="ocs__btn alert-red fill">
         Gamify
+    </a>
+    <a href="{{site.baseurl}}/your-game-permalink" class="ocs__btn alert-green fill">
+        My Game
     </a>
 </div>
 
