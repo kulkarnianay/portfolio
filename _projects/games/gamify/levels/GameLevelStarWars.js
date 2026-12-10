@@ -11,9 +11,9 @@ class GameLevelStarWars {
     let path = gameEnv.path;
 
     // Background data
-    const image_src_atat = path + "/images/projects/gamify/atat_background.png"; // be sure to include the path
+    const image_src_atat = path + "/images/projects/gamify/Snowy_Mountain.png"; // be sure to include the path
     const image__data_atat = {
-        id: 'AT-AT-Background',
+        id: 'Snowy Mountain',
         src: image_src_atat,
         pixels: {height: 570, width: 1025}
     };
