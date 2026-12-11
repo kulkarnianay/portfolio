@@ -1,0 +1,23 @@
+---
+layout: default
+title: Christmas Arcade
+permalink: /arcade/
+---
+
+<h1>🎮 Christmas Arcade 🎄</h1>
+
+<button onclick="alert('Snow Race')">Snow Race</button>
+<button onclick="alert('Platformer')">Platformer</button>
+<button onclick="alert('RPG')">RPG</button>
+<button onclick="alert('Clicker')">Clicker</button>
+
+<canvas id="gameCanvas" width="1000" height="500"
+style="border:2px solid black"></canvas>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+ctx.fillStyle = 'red';
+ctx.fillRect(100,100,100,100);
+</script>

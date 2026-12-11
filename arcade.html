@@ -1,0 +1,586 @@
+---
+layout: post
+title: Christmas Arcade
+permalink: /arcade/
+---
+
+<style>
+  .arcade-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    font-family: system-ui, -apple-system, Arial, sans-serif;
+  }
+  .arcade-header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .arcade-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .arcade-bar button,
+  .upgrade-bar button {
+    padding: 9px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 2px solid #1e293b;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #0f172a;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .arcade-bar button:hover,
+  .upgrade-bar button:hover {
+    background: #e2e8f0;
+  }
+  .arcade-bar button:active,
+  .upgrade-bar button:active {
+    transform: scale(0.98);
+  }
+  .arcade-bar button.active {
+    background: #b91c1c;
+    border-color: #7f1d1d;
+    color: #ffffff;
+  }
+  .upgrade-bar {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  #gameInfo {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 0 auto 12px;
+  }
+  #gameCanvas {
+    border: 3px solid #1e293b;
+    border-radius: 10px;
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  }
+</style>
+
+<div class="arcade-wrap">
+  <h1 class="arcade-header">🎮 Christmas Arcade 🎄</h1>
+
+  <div class="arcade-bar" id="gameNav">
+    <button type="button" data-game="race" class="active" onclick="switchGame('race')">🛷 Snow Race</button>
+    <button type="button" data-game="platformer" onclick="switchGame('platformer')">🎅 Platformer</button>
+    <button type="button" data-game="rpg" onclick="switchGame('rpg')">⚔️ RPG</button>
+    <button type="button" data-game="clicker" onclick="switchGame('clicker')">💰 Clicker</button>
+    <button type="button" onclick="resetCurrentGame()">🔄 Reset (R)</button>
+  </div>
+
+  <p id="gameInfo"></p>
+
+  <canvas id="gameCanvas" width="1000" height="600"></canvas>
+
+  <div id="clickerUpgrades" class="upgrade-bar">
+    <button type="button" id="btnElf" onclick="buyElf()">🧝 Buy Elf (10)</button>
+    <button type="button" id="btnReindeer" onclick="buyReindeer()">🦌 Buy Reindeer (100)</button>
+    <button type="button" id="btnWorkshop" onclick="buyWorkshop()">🏭 Buy Workshop (500)</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+const infoEl = document.getElementById("gameInfo");
+const upgradesEl = document.getElementById("clickerUpgrades");
+
+let currentGame = "race";
+const keys = {};
+
+document.addEventListener("keydown", (e) => {
+  keys[e.key] = true;
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+    e.preventDefault();
+  }
+  if (e.key === "r" || e.key === "R") {
+    resetCurrentGame();
+  }
+});
+
+document.addEventListener("keyup", (e) => {
+  keys[e.key] = false;
+});
+
+function switchGame(game) {
+  currentGame = game;
+  upgradesEl.style.display = game === "clicker" ? "flex" : "none";
+
+  document.querySelectorAll("#gameNav button[data-game]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.game === game);
+  });
+}
+
+function resetCurrentGame() {
+  if (currentGame === "race") resetRace();
+  if (currentGame === "platformer") resetPlatformer();
+  if (currentGame === "rpg") resetRPG();
+  if (currentGame === "clicker") resetClicker();
+}
+
+/* =======================
+   1. SNOW RACE
+======================= */
+const race = { x: 500, y: 470, speed: 0, angle: -Math.PI / 2 };
+const checkpointCoords = [
+  { x: 500, y: 120 },
+  { x: 800, y: 295 },
+  { x: 500, y: 470 },
+  { x: 200, y: 295 }
+];
+let nextCheckpoint = 0;
+let laps = 0;
+let raceWin = false;
+
+function resetRace() {
+  race.x = 500;
+  race.y = 470;
+  race.speed = 0;
+  race.angle = -Math.PI / 2;
+  nextCheckpoint = 0;
+  laps = 0;
+  raceWin = false;
+}
+
+function updateRace() {
+  if (raceWin) return;
+
+  if (keys["w"] || keys["W"]) race.speed += 0.16;
+  if (keys["s"] || keys["S"]) race.speed -= 0.16;
+  if (keys["a"] || keys["A"]) race.angle -= 0.052;
+  if (keys["d"] || keys["D"]) race.angle += 0.052;
+
+  race.speed *= 0.98;
+  race.speed = Math.max(-3.2, Math.min(8.5, race.speed));
+
+  race.x = Math.max(24, Math.min(canvas.width - 24, race.x + Math.cos(race.angle) * race.speed));
+  race.y = Math.max(24, Math.min(canvas.height - 24, race.y + Math.sin(race.angle) * race.speed));
+
+  const target = checkpointCoords[nextCheckpoint];
+  if (Math.hypot(race.x - target.x, race.y - target.y) < 45) {
+    nextCheckpoint++;
+    if (nextCheckpoint >= checkpointCoords.length) {
+      nextCheckpoint = 0;
+      laps++;
+      if (laps >= 3) {
+        raceWin = true;
+      }
+    }
+  }
+}
+
+function drawRace() {
+  updateRace();
+
+  // Snowfield background
+  ctx.fillStyle = "#e0f2fe";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Track border & road
+  ctx.strokeStyle = "#94a3b8";
+  ctx.lineWidth = 72;
+  ctx.strokeRect(200, 120, 600, 350);
+
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 58;
+  ctx.strokeRect(200, 120, 600, 350);
+
+  ctx.setLineDash([14, 14]);
+  ctx.strokeStyle = "#f8fafc";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(200, 120, 600, 350);
+  ctx.setLineDash([]);
+
+  // Checkpoints
+  checkpointCoords.forEach((cp, idx) => {
+    const isNext = idx === nextCheckpoint && !raceWin;
+    ctx.fillStyle = isNext ? "#facc15" : "#38bdf8";
+    ctx.beginPath();
+    ctx.arc(cp.x, cp.y, isNext ? 15 : 10, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Sled
+  ctx.save();
+  ctx.translate(race.x, race.y);
+  ctx.rotate(race.angle);
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(-26, -15, 52, 30);
+  ctx.fillStyle = "#fde047";
+  ctx.fillRect(-10, -15, 22, 6);
+  ctx.fillRect(-10, 9, 22, 6);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(10, -10, 10, 20);
+  ctx.restore();
+
+  infoEl.innerText = `🛷 Snow Race | Lap ${laps}/3 | Next Gate: #${nextCheckpoint + 1} (WASD to drive)`;
+
+  if (raceWin) {
+    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#facc15";
+    ctx.font = "bold 52px Arial";
+    ctx.fillText("RACE COMPLETE!", 295, 285);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "22px Arial";
+    ctx.fillText("Press R or Reset to race again", 350, 335);
+  }
+}
+
+/* =======================
+   2. SANTA PLATFORMER
+======================= */
+const plat = { x: 80, y: 400, vx: 0, vy: 0, w: 40, h: 50, grounded: false };
+const platforms = [
+  { x: 0, y: 550, w: 1000, h: 50 },
+  { x: 230, y: 455, w: 170, h: 20 },
+  { x: 490, y: 355, w: 170, h: 20 },
+  { x: 740, y: 255, w: 180, h: 20 }
+];
+const gift = { x: 810, y: 205, w: 42, h: 42 };
+const createStars = () => [
+  { x: 315, y: 395, collected: false },
+  { x: 575, y: 295, collected: false },
+  { x: 830, y: 195, collected: false }
+];
+let stars = createStars();
+let starCount = 0;
+let platformWin = false;
+
+function resetPlatformer() {
+  plat.x = 80;
+  plat.y = 400;
+  plat.vx = 0;
+  plat.vy = 0;
+  plat.grounded = false;
+  stars = createStars();
+  starCount = 0;
+  platformWin = false;
+}
+
+function updatePlatformer() {
+  if (platformWin) return;
+
+  if (keys["ArrowLeft"]) plat.vx = -5.2;
+  else if (keys["ArrowRight"]) plat.vx = 5.2;
+  else plat.vx *= 0.82;
+
+  if (keys["ArrowUp"] && plat.grounded) {
+    plat.vy = -13.5;
+    plat.grounded = false;
+  }
+
+  const prevBottom = plat.y + plat.h;
+  plat.vy += 0.62;
+  plat.x = Math.max(0, Math.min(canvas.width - plat.w, plat.x + plat.vx));
+  plat.y += plat.vy;
+  plat.grounded = false;
+
+  for (const p of platforms) {
+    const withinX = plat.x + plat.w > p.x + 4 && plat.x < p.x + p.w - 4;
+    const crossedTop = prevBottom <= p.y + 8 && plat.y + plat.h >= p.y;
+    if (withinX && crossedTop && plat.vy >= 0) {
+      plat.y = p.y - plat.h;
+      plat.vy = 0;
+      plat.grounded = true;
+    }
+  }
+
+  stars.forEach((star) => {
+    if (!star.collected) {
+      const centerX = plat.x + plat.w / 2;
+      const centerY = plat.y + plat.h / 2;
+      if (Math.hypot(centerX - star.x, centerY - star.y) < 34) {
+        star.collected = true;
+        starCount++;
+      }
+    }
+  });
+
+  if (
+    starCount >= 3 &&
+    plat.x + plat.w > gift.x &&
+    plat.x < gift.x + gift.w &&
+    plat.y + plat.h > gift.y &&
+    plat.y < gift.y + gift.h
+  ) {
+    platformWin = true;
+  }
+}
+
+function drawPlatformer() {
+  updatePlatformer();
+
+  ctx.fillStyle = "#bae6fd";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Platforms
+  platforms.forEach((p, i) => {
+    ctx.fillStyle = i === 0 ? "#15803d" : "#16a34a";
+    ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(p.x, p.y, p.w, 6);
+  });
+
+  // Stars
+  stars.forEach((star) => {
+    if (!star.collected) {
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ca8a04";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  });
+
+  // Gift box
+  ctx.fillStyle = "#eab308";
+  ctx.fillRect(gift.x, gift.y, gift.w, gift.h);
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(gift.x + gift.w / 2 - 4, gift.y, 8, gift.h);
+  ctx.fillRect(gift.x, gift.y + gift.h / 2 - 4, gift.w, 8);
+
+  // Santa player
+  ctx.fillStyle = "#dc2626";
+  ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+  ctx.fillStyle = "#fde68a";
+  ctx.fillRect(plat.x + 8, plat.y + 8, 24, 14);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(plat.x, plat.y + 22, plat.w, 6);
+
+  infoEl.innerText = `🎅 Stars: ${starCount}/3 | Collect all 3 stars, then reach the gold gift (Arrows to move & jump)`;
+
+  if (platformWin) {
+    ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#facc15";
+    ctx.font = "bold 50px Arial";
+    ctx.fillText("MERRY CHRISTMAS!", 240, 265);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "36px Arial";
+    ctx.fillText("PRESENT COLLECTED!", 300, 325);
+  }
+}
+
+/* =======================
+   3. CHRISTMAS RPG
+======================= */
+const hero = { x: 110, y: 150, size: 40 };
+const npc = { x: 720, y: 260, size: 40 };
+const monsters = [
+  { x: 480, y: 330, size: 40 },
+  { x: 270, y: 440, size: 40 }
+];
+let questComplete = false;
+let health = 100;
+let lastHitTime = 0;
+
+function resetRPG() {
+  hero.x = 110;
+  hero.y = 150;
+  questComplete = false;
+  health = 100;
+  lastHitTime = 0;
+}
+
+function updateRPG() {
+  if (health <= 0) return;
+
+  if (keys["w"] || keys["W"]) hero.y -= 4.2;
+  if (keys["s"] || keys["S"]) hero.y += 4.2;
+  if (keys["a"] || keys["A"]) hero.x -= 4.2;
+  if (keys["d"] || keys["D"]) hero.x += 4.2;
+
+  hero.x = Math.max(0, Math.min(canvas.width - hero.size, hero.x));
+  hero.y = Math.max(115, Math.min(canvas.height - hero.size, hero.y));
+
+  if ((keys["e"] || keys["E"]) && Math.hypot(hero.x - npc.x, hero.y - npc.y) < 90) {
+    questComplete = true;
+  }
+
+  const now = Date.now();
+  if (now - lastHitTime >= 1000) {
+    const touching = monsters.some(
+      (m) => Math.abs(hero.x - m.x) < 36 && Math.abs(hero.y - m.y) < 36
+    );
+    if (touching) {
+      health = Math.max(0, health - 10);
+      lastHitTime = now;
+    }
+  }
+}
+
+function drawRPG() {
+  updateRPG();
+
+  ctx.fillStyle = "#4ade80";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Pine/log border strip
+  ctx.fillStyle = "#166534";
+  ctx.fillRect(0, 0, canvas.width, 110);
+  ctx.fillStyle = "#78350f";
+  for (let i = 0; i < 10; i++) {
+    ctx.fillRect(i * 100 + 35, 45, 30, 55);
+  }
+
+  // NPC
+  ctx.fillStyle = "#7e22ce";
+  ctx.fillRect(npc.x, npc.y, npc.size, npc.size);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 15px Arial";
+  ctx.fillText(questComplete ? "Thanks!" : "Press E", npc.x - 10, npc.y - 10);
+
+  // Monsters
+  monsters.forEach((m) => {
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(m.x, m.y, m.size, m.size);
+    ctx.fillStyle = "#fef08a";
+    ctx.fillRect(m.x + 8, m.y + 10, 7, 7);
+    ctx.fillRect(m.x + 25, m.y + 10, 7, 7);
+  });
+
+  // Hero
+  ctx.fillStyle = "#2563eb";
+  ctx.fillRect(hero.x, hero.y, hero.size, hero.size);
+
+  const statusText =
+    health <= 0 ? "Defeated (Press R)" : questComplete ? "Completed!" : "Talk to NPC (Press E)";
+  infoEl.innerText = `⚔️ HP: ${health}/100 | Quest: ${statusText} (WASD to move, E to talk)`;
+
+  if (health <= 0) {
+    ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#f87171";
+    ctx.font = "bold 48px Arial";
+    ctx.fillText("YOU WERE DEFEATED", 245, 290);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "22px Arial";
+    ctx.fillText("Press R or Reset to try again", 355, 340);
+  }
+}
+
+/* =======================
+   4. PRESENT CLICKER
+======================= */
+let presents = 0;
+let elves = 0;
+let reindeer = 0;
+let workshop = 0;
+
+function resetClicker() {
+  presents = 0;
+  elves = 0;
+  reindeer = 0;
+  workshop = 0;
+}
+
+function buyElf() {
+  if (presents >= 10) {
+    presents -= 10;
+    elves++;
+  }
+}
+
+function buyReindeer() {
+  if (presents >= 100) {
+    presents -= 100;
+    reindeer++;
+  }
+}
+
+function buyWorkshop() {
+  if (presents >= 500) {
+    presents -= 500;
+    workshop++;
+  }
+}
+
+setInterval(() => {
+  if (currentGame === "clicker") {
+    presents += 1 + elves + reindeer * 10 + workshop * 50;
+  }
+}, 1000);
+
+canvas.addEventListener("click", (e) => {
+  if (currentGame !== "clicker") return;
+
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const mx = (e.clientX - rect.left) * scaleX;
+  const my = (e.clientY - rect.top) * scaleY;
+
+  if (Math.hypot(mx - 500, my - 310) < 105) {
+    presents++;
+  }
+});
+
+function drawClicker() {
+  ctx.fillStyle = "#fef3c7";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Ornament cap
+  ctx.fillStyle = "#eab308";
+  ctx.fillRect(482, 188, 36, 22);
+
+  // Ornament body
+  ctx.fillStyle = "#dc2626";
+  ctx.beginPath();
+  ctx.arc(500, 310, 105, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = "#991b1b";
+  ctx.stroke();
+
+  // Shine highlight
+  ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+  ctx.beginPath();
+  ctx.arc(465, 270, 22, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 24px Arial";
+  ctx.fillText("CLICK ME!", 440, 318);
+
+  const perSec = 1 + elves + reindeer * 10 + workshop * 50;
+  infoEl.innerText = `💰 Presents: ${presents} (+${perSec}/s) | Elves: ${elves} | Reindeer: ${reindeer} | Workshops: ${workshop}`;
+}
+
+/* =======================
+   MAIN LOOP
+======================= */
+function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (currentGame === "race") drawRace();
+  else if (currentGame === "platformer") drawPlatformer();
+  else if (currentGame === "rpg") drawRPG();
+  else if (currentGame === "clicker") drawClicker();
+
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
